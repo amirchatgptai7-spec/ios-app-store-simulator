@@ -77,11 +77,6 @@ public class MainActivity extends Activity {
     web.setWebViewClient(new WebViewClient() {
       @Override public void onPageFinished(WebView view, String url) {
         injectNoContextMenu();
-        if (url != null && url.startsWith("https://www.instagram.com")) {
-          pageFailed = false;
-          offline.setVisibility(View.GONE);
-          web.setVisibility(View.VISIBLE);
-        }
       }
       @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
         if (request != null && request.isForMainFrame()) showOffline();
